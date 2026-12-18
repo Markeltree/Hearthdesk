@@ -1,0 +1,207 @@
+// Styles for components that are not part of the base theme.
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+
+  .brand-logo-tile {
+    fill: var(--#{$prefix}primary);
+  }
+
+  .brand-logo-text {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--#{$prefix}emphasis-color);
+  }
+}
+
+.main-nav .brand-logo {
+  height: $topbar-height;
+}
+
+html[data-menu-size='condensed'] {
+  .brand-logo-text {
+    display: none;
+  }
+
+  // The theme lets the condensed menu scroll away with the page; keep it in view.
+  .main-nav {
+    position: fixed !important;
+  }
+}
+
+.global-search {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+
+  .dropdown-menu {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+}
+
+.table-search {
+  width: 240px;
+}
+
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+
+  svg {
+    opacity: 0.5;
+  }
+}
+
+th[aria-sort] .sort-button svg {
+  opacity: 1;
+}
+
+.review-cell {
+  min-width: 260px;
+  max-width: 380px;
+  white-space: normal;
+}
+
+.avatar-initials,
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.h-card {
+  height: calc(100% - #{$grid-gutter-width});
+}
+
+.property-cover {
+  width: 100%;
+  height: 190px;
+}
+
+.property-thumb {
+  width: 52px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.property-hero {
+  width: 100%;
+  height: clamp(220px, 40vw, 420px);
+}
+
+.image-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px dashed var(--#{$prefix}border-color);
+  border-radius: var(--#{$prefix}border-radius);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.image-field-round {
+  width: 120px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.detail-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--#{$prefix}border-color);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  dd {
+    text-align: right;
+  }
+}
+
+.pre-line {
+  white-space: pre-line;
+}
+
+.invoice {
+  max-width: 760px;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 440px;
+}
+
+@media (max-width: 575px) {
+  .table-search {
+    width: 100%;
+  }
+}
+
+@media print {
+  header {
+    display: none;
+  }
+}
+
+.fc {
+  --fc-border-color: var(--#{$prefix}border-color);
+  --fc-today-bg-color: rgba(var(--#{$prefix}primary-rgb), 0.12);
+  --fc-list-event-hover-bg-color: var(--#{$prefix}tertiary-bg);
+  --fc-page-bg-color: var(--#{$prefix}body-bg);
+
+  .fc-scrollgrid-section > th,
+  .fc-col-header-cell {
+    background: var(--#{$prefix}tertiary-bg);
+  }
+
+  .fc-list-event {
+    color: $white;
+  }
+}
+
+// The brand teal is too dark for text on the dark theme.
+html[data-bs-theme='dark'] {
+  .btn-soft-primary:not(:hover):not(:active) {
+    color: var(--#{$prefix}primary-text-emphasis);
+  }
+}
+
+[class*='btn-soft-']:disabled {
+  background: none;
+  border-color: transparent;
+  color: var(--#{$prefix}secondary-color);
+}
+
+.fc .fc-scrollgrid,
+.fc .fc-scrollgrid td,
+.fc .fc-scrollgrid th {
+  border-color: var(--fc-border-color);
+}
